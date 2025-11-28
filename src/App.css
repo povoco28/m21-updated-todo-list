@@ -1,38 +1,146 @@
-.App {
-  text-align: center;
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.container {
+  font-family: "Inter", sans-serif;
+  margin: 4rem auto;
+  padding: 2rem 3rem 3rem;
+  max-width: 500px;
+  background: #e5e5e5;
+  color: #3a3a3a;
+  box-shadow: 0px 0px 15px 5px rgba(0, 0, 0, 0.1);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.title {
+  font-weight: bold;
+  font-size: 2.6rem;
+  border-bottom: 1px solid #bfbfbf;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.title span {
+  display: block;
+  font-size: 0.8rem;
+  margin-bottom: 0.7rem;
+  margin-left: 3px;
+  margin-top: 0.2rem;
+}
+
+.task-list {
+  list-style: none;
+  margin-top: 2.6rem;
+}
+
+.task-list li {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  padding: 1.1rem 3rem;
+  margin: 0 -3rem 4px; /* make left & right 3rem wider than container padding */
+  background: #f2f2f2;
+
+  /* when any property change, take 0.5 sec and do it smoothly */
+  transition: all 0.5s ease;
+
+  /* set animation pivot point */
+  transform-origin: right center; /* x: right, y: center */
 }
 
-.App-link {
-  color: #61dafb;
+/* List item animation */
+.fade {
+  opacity: 0;
+  transform: scale(0.8);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.task-list .actions {
+  /* Maintain size (no shrink) even when container gets smaller */
+  flex-shrink: 0;
+  padding-left: 0.7em;
+}
+
+.task-list .btn-action {
+  border: none;
+  background: none;
+  cursor: pointer; /* set cursor when hover */
+  color: #3a3a3a;
+}
+
+/* Access input whose type is checkbox */
+input[type="checkbox"] {
+  cursor: pointer;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* Push checkboxes down a bit to be on same line as others */
+.task-list input[type="checkbox"] {
+  position: relative;
+  top: 0.3rem;
+}
+
+/* Strike through item label when crossed */
+
+/* Set animation speed */
+.task-list .label {
+  transition: opacity 0.2s linear;
+}
+
+/* Set animation when item done */
+.task-list .item-done .label {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.filter-wrapper {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 3rem;
+  gap: 10px;
+}
+
+.form label {
+  min-width: 100%; /* Takes up all width ➡ Push others down */
+  font-size: 1.3rem;
+}
+
+.form input {
+  flex-grow: 1; /* Have as much space as it can */
+  border: none;
+  padding: 0.2rem 1rem;
+  font-size: initial; /* Reset font size back to default */
+}
+
+.form input:hover {
+  outline: none;
+  border: 1px solid #a0aec0;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.form button {
+  padding: 0 1.3rem;
+  border: none;
+  background: #f2f2f2;
+  font-weight: bold;
+  border: 1px solid #3a3a3a;
+  cursor: pointer;
+  transition: background 0.5s ease;
+}
+
+.form button:hover {
+  /* Quick way to change button color (brighter) */
+  filter: brightness(110%);
+}
+
+/* Change form fonts */
+.form input,
+.form button {
+  font-family: "Inter", sans-serif;
+  height: 2rem;
 }
